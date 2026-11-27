@@ -4,7 +4,7 @@ import { env } from './env.js';
 let memoryServer = null;
 
 export async function connectDatabase(customUri) {
-  const targetUri = customUri || env.mongodbUri;
+  const targetUri = customUri !== undefined ? customUri : env.mongodbUri;
 
   if (targetUri) {
     await mongoose.connect(targetUri);

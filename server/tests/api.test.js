@@ -31,7 +31,7 @@ let csrfToken = '';
 test.before(async () => {
   process.env.ADMIN_EMAIL = env.adminEmail || 'raj360773@gmail.com';
   process.env.ADMIN_PASSWORD = env.adminPassword || 'RajPortfolio@2026!';
-  await connectDatabase();
+  await connectDatabase('');
   await seedInitialPortfolioData();
   app = createApp();
   agent = request.agent(app);

@@ -43,6 +43,30 @@ export function createApp() {
 
   app.use('/uploads', express.static(env.uploadsDir));
 
+  app.get('/', (_req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'Portfolio CMS API',
+      health: '/api/health',
+      portfolio: '/api/portfolio',
+    });
+  });
+
+  app.get('/api', (_req, res) => {
+    res.json({
+      status: 'ok',
+      endpoints: [
+        '/api/health',
+        '/api/portfolio',
+        '/api/projects',
+        '/api/certificates',
+        '/api/skills',
+        '/api/profile',
+        '/api/resume',
+      ],
+    });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
   });
