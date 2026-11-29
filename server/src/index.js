@@ -11,8 +11,8 @@ async function bootstrap() {
   console.log('[seed] Initial portfolio & admin check complete');
 
   const app = createApp();
-  app.listen(env.port, () => {
-    console.log(`[server] Portfolio CMS API listening on http://localhost:${env.port}`);
+  app.listen(env.port, '0.0.0.0', () => {
+    console.log(`[server] Portfolio CMS API listening on port ${env.port}`);
   });
 }
 
